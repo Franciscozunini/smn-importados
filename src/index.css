@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark text-light font-sans antialiased;
+    scrollbar-width: thin;
+    scrollbar-color: #383838 #111111;
+  }
+
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #111111;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #383838;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #C8102E;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    text-align: left;
+    border: none;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: inherit;
+    margin: 0;
+  }
+
+  p { margin: 0; }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+  }
+
+  input, textarea, select {
+    font-family: inherit;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-brand-red hover:bg-brand-red-dark
+           text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-300 hover:-translate-y-0.5
+           hover:shadow-glow-sm active:translate-y-0 select-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-transparent hover:bg-dark-300
+           text-white font-semibold px-6 py-3 rounded-xl border border-dark-500
+           hover:border-dark-600 transition-all duration-300 select-none;
+  }
+
+  .btn-outline-red {
+    @apply inline-flex items-center gap-2 bg-transparent hover:bg-brand-red
+           text-brand-red hover:text-white font-semibold px-6 py-3 rounded-xl
+           border border-brand-red transition-all duration-300 select-none;
+  }
+
+  .input-field {
+    @apply w-full bg-dark-200 border border-dark-500 rounded-xl px-4 py-3
+           text-white placeholder-light-subtle
+           focus:outline-none focus:border-brand-red
+           transition-colors duration-200;
+  }
+
+  .select-field {
+    @apply w-full bg-dark-200 border border-dark-500 rounded-xl px-4 py-3
+           text-white focus:outline-none focus:border-brand-red
+           transition-colors duration-200 cursor-pointer;
+  }
+
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-heading {
+    @apply text-3xl md:text-4xl font-display font-bold text-white leading-tight;
+  }
+
+  .badge-sale {
+    @apply bg-brand-red text-white text-[11px] font-bold px-2 py-0.5 rounded-md leading-tight uppercase tracking-wide;
+  }
+
+  .badge-new {
+    @apply bg-white text-dark text-[11px] font-bold px-2 py-0.5 rounded-md leading-tight uppercase tracking-wide;
+  }
+
+  .badge-top {
+    @apply bg-amber-500 text-dark text-[11px] font-bold px-2 py-0.5 rounded-md leading-tight uppercase tracking-wide;
+  }
+
+  .divider {
+    @apply border-t border-dark-400;
+  }
+
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@layer utilities {
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .text-gradient-red {
+    background: linear-gradient(135deg, #C8102E, #E01535);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
