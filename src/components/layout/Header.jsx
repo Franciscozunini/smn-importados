@@ -21,69 +21,34 @@ const Logo = () => (
   </Link>
 )
 
-function MegaMenu({ onClose }) {
+function CategoryDropdown({ onClose }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 4 }}
-      transition={{ duration: 0.2 }}
-      className="absolute top-full left-0 w-full bg-dark-100 border-b border-dark-400 shadow-2xl z-50"
+      transition={{ duration: 0.15 }}
+      className="absolute top-full left-0 mt-1 w-56 bg-dark-200 border border-dark-400 rounded-2xl shadow-2xl z-50 py-2 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-8 py-8">
-        <div className="grid grid-cols-6 gap-6">
-          {categories.map((cat) => (
-            <div key={cat.id}>
-              <Link
-                to={`/catalogo?categoria=${cat.slug}`}
-                onClick={onClose}
-                className="group/cat block mb-3"
-              >
-                <div className="aspect-square rounded-xl overflow-hidden mb-2 bg-dark-300 relative">
-                  <img
-                    src={cat.image}
-                    alt={cat.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover/cat:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent" />
-                </div>
-                <p className="text-white font-semibold text-sm group-hover/cat:text-brand-red transition-colors">
-                  {cat.name}
-                </p>
-              </Link>
-              <ul className="space-y-1">
-                {cat.subcategories.slice(0, 4).map((sub) => (
-                  <li key={sub}>
-                    <Link
-                      to={`/catalogo?categoria=${cat.slug}`}
-                      onClick={onClose}
-                      className="text-light-subtle text-xs hover:text-brand-red transition-colors block py-0.5"
-                    >
-                      {sub}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 pt-5 border-t border-dark-400 flex gap-4">
-          <Link
-            to="/catalogo?tag=ofertas"
-            onClick={onClose}
-            className="flex items-center gap-2 bg-brand-red/10 border border-brand-red/30 rounded-xl px-4 py-2 text-brand-red text-sm font-medium hover:bg-brand-red/20 transition-colors"
-          >
-            🔥 Ver todas las ofertas
-          </Link>
-          <Link
-            to="/catalogo?tag=nuevo"
-            onClick={onClose}
-            className="flex items-center gap-2 bg-dark-300 border border-dark-500 rounded-xl px-4 py-2 text-light-muted text-sm font-medium hover:text-white transition-colors"
-          >
-            ✨ Novedades
-          </Link>
-        </div>
+      {categories.map((cat) => (
+        <Link
+          key={cat.id}
+          to={`/catalogo?categoria=${cat.slug}`}
+          onClick={onClose}
+          className="flex items-center justify-between px-4 py-2.5 text-sm text-light-muted hover:text-white hover:bg-dark-300 transition-colors"
+        >
+          {cat.name}
+          <ChevronRight size={13} className="opacity-40" />
+        </Link>
+      ))}
+      <div className="mx-3 mt-1 pt-2 border-t border-dark-400">
+        <Link
+          to="/catalogo"
+          onClick={onClose}
+          className="flex items-center gap-1.5 px-1 py-2 text-xs text-brand-red hover:opacity-75 font-medium transition-opacity"
+        >
+          Ver todo el catálogo →
+        </Link>
       </div>
     </motion.div>
   )
@@ -239,7 +204,7 @@ export default function Header() {
                 <AnimatePresence>
                   {megaOpen && (
                     <div onMouseEnter={openMega} onMouseLeave={closeMega}>
-                      <MegaMenu onClose={() => setMegaOpen(false)} />
+                      <CategoryDropdown onClose={() => setMegaOpen(false)} />
                     </div>
                   )}
                 </AnimatePresence>

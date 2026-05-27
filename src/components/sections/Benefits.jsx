@@ -1,14 +1,7 @@
 import { motion } from 'framer-motion'
-import { Truck, ShieldCheck, MessageCircle, RotateCcw, Star } from 'lucide-react'
+import { ShieldCheck, MessageCircle, RotateCcw, Star } from 'lucide-react'
 
 const benefits = [
-  {
-    icon: Truck,
-    title: 'Envíos a todo el país',
-    desc: 'Despachamos por correo y transporte con seguimiento en tiempo real.',
-    color: 'text-blue-400',
-    bg: 'bg-blue-400/10 border-blue-400/20',
-  },
   {
     icon: ShieldCheck,
     title: 'Garantía 12 meses',
@@ -67,7 +60,7 @@ export default function Benefits() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-40px' }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
           {benefits.map((b) => {
             const Icon = b.icon

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Shield, Star, Zap } from 'lucide-react'
+import { ArrowRight, Shield, Zap } from 'lucide-react'
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -87,12 +87,6 @@ export default function Hero() {
               <Link to="/catalogo" className="btn-primary text-base px-7 py-3.5">
                 Explorar catálogo <ArrowRight size={18} />
               </Link>
-              <Link
-                to="/catalogo?tag=ofertas"
-                className="btn-secondary text-base px-7 py-3.5"
-              >
-                🔥 Ver ofertas
-              </Link>
             </motion.div>
 
             {/* Stats */}
@@ -106,7 +100,6 @@ export default function Hero() {
               {[
                 { value: '500+', label: 'Productos' },
                 { value: '3k+', label: 'Clientes' },
-                { value: '4.9★', label: 'Calificación' },
               ].map(({ value, label }) => (
                 <div key={label}>
                   <p className="text-white font-bold text-2xl leading-none mb-1">{value}</p>
@@ -133,10 +126,6 @@ export default function Hero() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent" />
                 <div className="absolute bottom-0 left-0 right-0 p-5">
-                  <div className="flex items-center gap-1 mb-1">
-                    {[1,2,3,4,5].map(s => <Star key={s} size={12} className="fill-amber-400 text-amber-400" />)}
-                    <span className="text-white/70 text-xs ml-1">(318)</span>
-                  </div>
                   <p className="text-white font-semibold">Auriculares Noise Cancel Pro X1</p>
                   <p className="text-brand-red font-bold text-xl mt-0.5">$129.999</p>
                 </div>
@@ -166,9 +155,9 @@ export default function Hero() {
                   <div className="w-7 h-7 rounded-lg bg-brand-red/20 flex items-center justify-center">
                     <Zap size={13} className="text-brand-red" />
                   </div>
-                  <span className="text-white text-xs font-semibold">Envío rápido</span>
+                  <span className="text-white text-xs font-semibold">Envío disponible</span>
                 </div>
-                <p className="text-light-subtle text-xs">A todo el país</p>
+                <p className="text-light-subtle text-xs">Consultá por WhatsApp</p>
               </motion.div>
 
               {/* Glow */}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Heart, ShoppingCart, Check, Star } from 'lucide-react'
+import { Heart, ShoppingCart, Check } from 'lucide-react'
 import { useCart } from '../../context/CartContext'
 import { useFavorites } from '../../context/FavoritesContext'
 import { formatPrice } from '../../config'
@@ -103,24 +103,6 @@ export default function ProductCard({ product }) {
           <h3 className="text-white text-sm font-medium leading-snug mb-2 line-clamp-2">
             {product.name}
           </h3>
-
-          {/* Stars */}
-          <div className="flex items-center gap-1.5 mb-3">
-            <div className="flex gap-0.5">
-              {[1, 2, 3, 4, 5].map((s) => (
-                <Star
-                  key={s}
-                  size={11}
-                  className={
-                    s <= Math.floor(product.rating)
-                      ? 'fill-amber-400 text-amber-400'
-                      : 'text-dark-600'
-                  }
-                />
-              ))}
-            </div>
-            <span className="text-light-subtle text-xs">({product.reviewCount})</span>
-          </div>
 
           {/* Price */}
           <div className="flex items-end gap-2 flex-wrap">

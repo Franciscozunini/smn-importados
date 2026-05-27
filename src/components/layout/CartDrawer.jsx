@@ -1,8 +1,8 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { X, Trash2, ShoppingBag, Plus, Minus, ArrowRight } from 'lucide-react'
+import { X, Trash2, ShoppingBag, Plus, Minus, MessageCircle } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useCart } from '../../context/CartContext'
-import { formatPrice } from '../../config'
+import { formatPrice, generateWhatsAppLink } from '../../config'
 
 export default function CartDrawer() {
   const { items, isOpen, closeCart, removeItem, updateQuantity, clearCart, subtotal, itemCount } =
@@ -10,8 +10,9 @@ export default function CartDrawer() {
   const navigate = useNavigate()
 
   const handleCheckout = () => {
+    const link = generateWhatsAppLink(items, subtotal)
     closeCart()
-    navigate('/checkout')
+    window.open(link, '_blank')
   }
 
   return (
@@ -162,17 +163,15 @@ export default function CartDrawer() {
             {items.length > 0 && (
               <div className="px-6 py-5 border-t border-dark-400 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-light-muted text-sm">Subtotal</span>
+                  <span className="text-light-muted text-sm">Total estimado</span>
                   <span className="text-white font-bold text-xl">{formatPrice(subtotal)}</span>
                 </div>
-                <p className="text-light-subtle text-xs">
-                  Envío y descuentos se calculan en el checkout.
-                </p>
                 <button
                   onClick={handleCheckout}
                   className="w-full btn-primary justify-center py-3.5"
                 >
-                  Iniciar pedido <ArrowRight size={16} />
+                  <MessageCircle size={16} />
+                  Iniciar pedido por WhatsApp
                 </button>
                 <button
                   onClick={clearCart}

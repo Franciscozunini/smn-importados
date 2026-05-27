@@ -2,13 +2,13 @@ import { useState, useEffect } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  ChevronLeft, Heart, ShoppingCart, Zap, Shield, Truck,
-  Star, Check, ChevronRight, Package
+  ChevronLeft, Heart, ShoppingCart, Zap, Shield, MessageCircle,
+  Check, ChevronRight, Package
 } from 'lucide-react'
 import { getProductBySlug, getRelatedProducts } from '../data/products'
 import { useCart } from '../context/CartContext'
 import { useFavorites } from '../context/FavoritesContext'
-import { formatPrice } from '../config'
+import { formatPrice, generateWhatsAppLink } from '../config'
 import ProductCard from '../components/ui/ProductCard'
 
 export default function ProductDetail() {
@@ -54,8 +54,11 @@ export default function ProductDetail() {
   }
 
   const handleBuyNow = () => {
-    addItem(product, qty)
-    navigate('/checkout')
+    const link = generateWhatsAppLink(
+      [{ ...product, quantity: qty }],
+      product.price * qty
+    )
+    window.open(link, '_blank')
   }
 
   return (
@@ -149,21 +152,6 @@ export default function ProductDetail() {
             <h1 className="text-white font-display font-bold text-2xl md:text-3xl leading-tight mb-4">
               {product.name}
             </h1>
-
-            {/* Rating */}
-            <div className="flex items-center gap-3 mb-5">
-              <div className="flex gap-0.5">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star
-                    key={s}
-                    size={14}
-                    className={s <= Math.floor(product.rating) ? 'fill-amber-400 text-amber-400' : 'text-dark-500'}
-                  />
-                ))}
-              </div>
-              <span className="text-amber-400 font-semibold text-sm">{product.rating}</span>
-              <span className="text-light-subtle text-sm">({product.reviewCount} reseñas)</span>
-            </div>
 
             {/* Price */}
             <div className="flex items-end gap-3 mb-2">
@@ -267,7 +255,7 @@ export default function ProductDetail() {
             {/* Trust badges */}
             <div className="grid grid-cols-3 gap-3">
               {[
-                { icon: Truck, label: 'Envío a todo el país' },
+                { icon: MessageCircle, label: 'Soporte WhatsApp' },
                 { icon: Shield, label: 'Garantía 12 meses' },
                 { icon: Package, label: 'Embalaje protegido' },
               ].map(({ icon: Icon, label }) => (

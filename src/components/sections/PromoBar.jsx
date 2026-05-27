@@ -1,5 +1,4 @@
 const items = [
-  '🚀 Envíos a todo el país',
   '✅ Garantía 12 meses en todos los productos',
   '💬 Soporte por WhatsApp',
   '🔒 Compra 100% segura',
